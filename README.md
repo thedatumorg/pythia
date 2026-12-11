@@ -144,10 +144,10 @@ If pythia helps your research, please cite:
 pythia is developed by researchers at:
 
 <p align="center">
+  <a href="https://www.osu.edu/"><img src="https://raw.githubusercontent.com/thedatumorg/pythia/main/docs/_static/affiliations/osu-seal.svg" alt="The Ohio State University" height="80"></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://www.auth.gr/en/"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thedatumorg/pythia/main/docs/_static/affiliations/auth-dark.png">
     <img src="https://raw.githubusercontent.com/thedatumorg/pythia/main/docs/_static/affiliations/auth-light.png" alt="Aristotle University of Thessaloniki" height="80">
   </picture></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://www.osu.edu/"><img src="https://raw.githubusercontent.com/thedatumorg/pythia/main/docs/_static/affiliations/osu-seal.svg" alt="The Ohio State University" height="80"></a>
 </p>
