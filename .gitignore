@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+docs/_build/
+.ipynb_checkpoints/
+*.npy
+*.ckpt
+AutogluonModels/
+lightning_logs/
+.venv-docs/
+bench_results/
+docs/models/
+docs/examples/*.ipynb
+examples/my_series.csv

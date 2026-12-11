@@ -1,0 +1,122 @@
+
+
+from .statistical_base import StatisticalForecaster
+
+from ..base import register
+import logging
+
+logger = logging.getLogger(__name__)
+
+@register("simpleexpsmoothing", "simple_exp_smoothing", "simple-exp-smoothing", "simpleexp-smoothing", "simpleexp_smoothing")
+class SimpleExpSmoothingForecaster(StatisticalForecaster):
+    """
+    SimpleExpSmoothing — Simple Exponential Smoothing.
+
+    Overview:
+        Simple Exponential Smoothing (SES) is a forecasting method suitable for 
+        univariate time series data without a trend or seasonal component. It 
+        forecasts the level of the series using a weighted average of past 
+        observations, where the weights decay exponentially as observations get 
+        older. It is controlled by a single smoothing parameter (alpha).
+
+    Parameters
+    ----------
+    model_config : dict, optional
+        Configuration parameters for the SimpleExpSmoothing model. Supported keys include:
+        - model : str
+            Model identifier, e.g., "SimpleExpSmoothing".
+        - aliases : list of str
+            Alternative names, e.g., ["simpleexpsmoothing", "simple_exp_smoothing"].
+        - smoothing_level : float
+            The smoothing parameter (alpha) for the level. Value should be between 0 and 1.
+
+
+    dataset_config : dict, optional
+        Dataset configuration containing keys such as:
+        - frequency : str
+            Time series frequency indicator (e.g., "Y", "M", "D").
+    inverse : bool, default=False
+        Whether to apply inverse normalization to model outputs.
+    sampling : str, default='none'
+        Sampling strategy used during training dataset construction.
+    sampling_rate : float, default=1.0
+        Fraction of samples to select when a sampling strategy is used.
+    verbose : bool, default=True
+        Whether to print training and evaluation logs.
+    min_seq_len : int, optional
+        Minimum sequence length constraint. If provided, overrides default calculations.
+    random_state : int, default=42
+        Random seed for reproducibility.
+    seq_len : int, optional
+        Length of the input sequence.
+    pred_len : int, optional
+        Forecast horizon.
+    label_len : int, optional
+        Placeholder for compatibility.
+    num_features : int, default=1
+        Number of input features (channels) in each time series.
+    device : str, optional
+        Device identifier. Generally unused for CPU-bound statistical methods.
+
+    References
+    ----------
+    .. [1] Brown, R. G. (1956).
+       "Exponential Smoothing for Predicting Demand."
+       Arthur D. Little Inc., Cambridge, Massachusetts.
+    """
+
+    _tags = {"capability:probabilistic": True}  # quantiles=[...] (see StatisticalForecaster._predict_model_quantiles)
+
+    def __init__(self, 
+                 model_config=None,
+                 dataset_config=None,
+                 inverse=False,
+                 sampling="none",
+                 sampling_rate=1.0,
+                 verbose=True,
+                 min_seq_len=None, 
+                 random_state=42,
+                 seq_len=None,
+                 pred_len=None,
+                 label_len=None,
+                 num_features=1,
+                 device=None):
+        
+        self.model_type = "simpleexpsmoothing"
+        self.seq_len = seq_len
+        self.pred_len = pred_len
+        self.verbose = verbose
+        self.inverse = inverse
+        self.sampling = sampling
+        self.sampling_rate = sampling_rate
+        self.random_state = random_state
+        self.dataset_config = dataset_config
+        self.model_config = model_config
+        self.freq = dataset_config.get("frequency", "Y")
+        self.num_features=num_features
+
+        # Frequency for model updates (default: update after every prediction)
+        self.seasonal_period = self._calculate_seaonal_period(self.freq)
+        logger.debug('%s %s', "Found seasonal period: ", self.seasonal_period)
+
+        # update sequence length for statistical methods
+        self.model_config["seasonal_period"] = self.seasonal_period
+        default_max_seq_len = self._calculate_max_seq_len(self.pred_len)
+        self.max_seq_len = self.model_config.setdefault("max_seq_len", default_max_seq_len) # maximum input length to avoid too long sequence
+        self.max_seq_len = max(self.max_seq_len, self.pred_len) # ensure max_seq_len is at least pred_len
+        self.min_seq_len = self.model_config.setdefault("min_seq_len", None) # minimum input length given seasonality for analysis
+        if min_seq_len:
+            self.min_seq_len = max(min_seq_len, self.pred_len)
+        else:
+            self.min_seq_len = self.pred_len
+
+        # initialize model
+        self._initialize_model()    
+    
+        self.model = None
+        self.model_fit = None
+        self.scaler = None
+        self.results = None
+        # Store the historical data for updating
+        self.historical_data = None
+

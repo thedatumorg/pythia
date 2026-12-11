@@ -1,0 +1,138 @@
+/* pythia documentation styling (on top of pydata-sphinx-theme) */
+:root {
+  --pythia-violet: #7c3aed;
+  --pythia-blue: #2563eb;
+}
+
+html[data-theme="light"] {
+  --pst-color-primary: #6d28d9;
+  --pst-color-secondary: #2563eb;
+}
+
+html[data-theme="dark"] {
+  --pst-color-primary: #a78bfa;
+  --pst-color-secondary: #60a5fa;
+}
+
+.pythia-hero {
+  text-align: center;
+  padding: 2.2rem 1rem 1.2rem;
+}
+
+.pythia-hero h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--pythia-violet), var(--pythia-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.6rem;
+}
+
+.pythia-tagline {
+  font-size: 1.15rem;
+  max-width: 46rem;
+  margin: 0 auto;
+  color: var(--pst-color-text-muted);
+}
+
+.pythia-buttons {
+  max-width: 46rem;
+  margin: 1rem auto 1.5rem;
+}
+
+.pythia-stats .sd-card-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--pst-color-primary);
+  margin-bottom: 0;
+}
+
+.pythia-stats .sd-card {
+  border-radius: 0.8rem;
+}
+
+.sd-card {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+a.sd-stretched-link:hover ~ *, .sd-card:hover {
+  box-shadow: 0 0.4rem 1.2rem rgba(124, 58, 237, 0.15);
+}
+
+/* model catalogue tables: compact */
+.bd-article table td, .bd-article table th {
+  padding: 0.35rem 0.6rem;
+}
+
+/* ---- landing page ------------------------------------------------------ */
+.bd-article:has(.px-hero) > section > h1:first-child { display: none; }
+
+.px-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin: 1.5rem 0 1rem;
+  padding: 2rem 2.2rem;
+  border-radius: 1.2rem;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.10), transparent 55%),
+    radial-gradient(circle at 10% 90%, rgba(124, 58, 237, 0.12), transparent 50%);
+  border: 1px solid var(--pst-color-border);
+}
+.px-eyebrow {
+  text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; font-weight: 700;
+  color: var(--pst-color-primary); margin-bottom: 0.4rem;
+}
+.px-hero h1 { font-size: 2.9rem; line-height: 1.08; font-weight: 800; margin: 0 0 1rem; }
+.px-hero h1 span {
+  background: linear-gradient(90deg, var(--pythia-violet), var(--pythia-blue));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.px-lead { font-size: 1.08rem; color: var(--pst-color-text-muted); max-width: 32rem; }
+.px-install {
+  font-family: var(--pst-font-family-monospace); font-size: 0.92rem;
+  display: inline-block; margin: 0.4rem 0 1.2rem; padding: 0.55rem 0.9rem;
+  border-radius: 0.5rem; background: var(--pst-color-surface); border: 1px solid var(--pst-color-border);
+}
+.px-prompt { color: var(--pst-color-primary); margin-right: 0.4rem; user-select: none; }
+.px-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.px-btn {
+  padding: 0.5rem 1.1rem; border-radius: 999px; font-weight: 600; text-decoration: none !important;
+  border: 1px solid var(--pst-color-border); color: var(--pst-color-text-base) !important;
+}
+.px-btn:hover { border-color: var(--pst-color-primary); }
+.px-btn-primary {
+  border: none; color: #fff !important;
+  background: linear-gradient(90deg, var(--pythia-violet), var(--pythia-blue));
+}
+.px-hero-art img { width: 100%; height: auto; }
+
+.px-stats {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  margin: 0.5rem 0 2.2rem; padding: 0.9rem 0.4rem;
+  border-top: 1px solid var(--pst-color-border); border-bottom: 1px solid var(--pst-color-border);
+}
+.px-stats div { flex: 1 1 0; text-align: center; min-width: 6rem; }
+.px-stats div + div { border-left: 1px solid var(--pst-color-border); }
+.px-stats b { display: block; font-size: 1.7rem; font-weight: 800; color: var(--pst-color-primary); }
+.px-stats span { font-size: 0.85rem; color: var(--pst-color-text-muted); }
+
+.px-features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem 2rem; margin-bottom: 1.5rem; }
+.px-features a {
+  display: block; padding: 0.8rem 0 0.8rem 1rem; text-decoration: none !important;
+  border-left: 3px solid var(--pst-color-primary);
+}
+.px-features a:hover { background: var(--pst-color-surface); }
+.px-features b { display: block; color: var(--pst-color-text-base); margin-bottom: 0.2rem; }
+.px-features span { color: var(--pst-color-text-muted); font-size: 0.95rem; }
+
+@media (max-width: 900px) {
+  .px-hero { grid-template-columns: 1fr; padding: 1.4rem; }
+  .px-hero h1 { font-size: 2.2rem; }
+  .px-features { grid-template-columns: 1fr; }
+}
+
+/* landing page uses the full width (no sidebars) */
+.bd-page-width:has(.px-hero) .bd-article-container { max-width: 72rem; }

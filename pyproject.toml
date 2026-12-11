@@ -1,0 +1,95 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pythia"
+version = "0.1.0a1"
+description = "Time-series forecasting: statistical, machine-learning, deep-learning and foundation models behind one API"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"  # NumPy 1.x and torch < 2.5 have no wheels for 3.13
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES"]
+authors = [{ name = "pythia contributors" }]
+keywords = ["time series", "forecasting", "probabilistic forecasting", "deep learning", "foundation models", "benchmark"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# Core dependencies: enough for the statistical (statsmodels-based) and scikit-learn
+# forecasters. Everything else is an optional extra; a forecaster whose packages are
+# missing is skipped at import time and listed by pythia.forecasting.unavailable_models().
+dependencies = [
+  "numpy>=1.24,<2.0",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "statsmodels>=0.14",
+  "pyarrow>=12,<26",  # Parquet output of the benchmark; pyarrow 26 needs NumPy 2
+]
+
+[project.urls]
+Homepage = "https://github.com/thedatumorg/pythia"
+Documentation = "https://thedatumorg.github.io/pythia/"
+Issues = "https://github.com/thedatumorg/pythia/issues"
+
+[project.scripts]
+pythia-bench = "pythia.bench.run_rolling:main"
+pythia-predict = "pythia.bench.run_predict:main"
+
+[project.optional-dependencies]
+# Each extra enables a model family; a forecaster whose packages are missing is skipped
+# at import time and listed by pythia.forecasting.unavailable_models().
+stats = ["pmdarima>=2.0", "prophet>=1.1"]
+ml = ["lightgbm>=4.0", "xgboost>=2.0"]
+dl = ["torch>=2.0", "einops>=0.7", "reformer-pytorch>=1.4", "sympy", "PyWavelets", "seaborn"]
+# Mamba needs CUDA-compiled kernels; kept separate so `pythia[dl]` installs everywhere
+mamba = ["mamba-ssm"]
+# TiRex: NXAI's own package, under the NXAI Community License (not open source), so not part of `all`
+tirex = ["tirex-ts>=1.4.1,<2"]  # 1.4.1 is the first release for Python 3.10
+fm = [
+  # upper bounds follow uni2ts 2.0 (Moirai), which pins torch < 2.5, numpy 1.26, scipy 1.11 and
+  # datasets 2.17; without them pip cannot resolve the extra in a fresh environment
+  "torch>=2.1,<2.5",
+  "einops>=0.7",
+  "transformers>=4.40,<4.41",  # Timer / Sundial remote code breaks on newer releases (DynamicCache API)
+  "tokenizers>=0.19,<0.20",
+  "accelerate<1.0",  # transformers needs it for device_map (Chronos)
+  "huggingface-hub>=0.23,<1.0",
+  "safetensors",
+  "jaxtyping>=0.2.24,<0.3",
+  "rotary-embedding-torch",
+  "timm>=0.9,<1.1",
+  "datasets>=2.17,<2.18",
+  "uni2ts>=2.0",  # Moirai 2.0 (uni2ts.model.moirai2)
+  "matplotlib",
+  "hydra-core>=1.3",
+  "omegaconf",
+  "lightning>=2.0,<2.4",
+  # with SciPy 1.11 (above), pmdarima (stats extra) stays at 2.0.x, which still passes
+  # check_array(force_all_finite=...), removed in scikit-learn 1.8
+  "scikit-learn<1.8",
+]
+all = ["pythia[stats,ml,dl,fm]"]  # tirex is separate (licence); mamba too: it needs torch installed first (pip install --no-build-isolation "pythia[mamba]")
+dev = ["pytest", "ruff", "build", "twine"]
+docs = ["sphinx>=7.2", "pydata-sphinx-theme>=0.15", "sphinx-design>=0.5", "sphinx-copybutton>=0.5", "nbsphinx>=0.9", "pypandoc-binary", "ipykernel"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pythia*"]
+
+[tool.setuptools.package-data]
+"pythia.forecasting" = ["configs/*.json"]
+"pythia.datasets" = ["data/*.csv"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning", "ignore::FutureWarning"]

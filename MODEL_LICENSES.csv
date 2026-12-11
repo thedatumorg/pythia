@@ -1,0 +1,112 @@
+model,class_name,family,code_source,code_license,imported_packages,pretrained_weights,weights_license,status,notes
+adaboost,AdaBoostForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+adida,ADIDAForecaster,statistical,pythia (own),Apache-2.0 (pythia),-,-,-,ok,
+arch,ArchForecaster,statistical,pythia (own),Apache-2.0 (pythia),-,-,-,ok,
+ardregressor,ARDRegressionForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+arima,ArimaForecaster,statistical,pythia (wrapper),Apache-2.0 (pythia),statsmodels (BSD-3-Clause),-,-,ok,
+autoarima,AutoArimaForecaster,statistical,pythia (wrapper),Apache-2.0 (pythia),pmdarima (MIT),-,-,ok,
+autoets,AutoETSForecaster,statistical,sktime/sktime,BSD-3-Clause,statsmodels (BSD-3-Clause); adapted snippet from sktime (BSD-3-Clause),-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+autoformer,AutoFormerForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+autoregressive,AutoRegressiveForecaster,statistical,pythia (wrapper),Apache-2.0 (pythia),statsmodels (BSD-3-Clause),-,-,ok,
+bats,BATSForecaster,statistical,intive-DataScience/tbats,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+bayesianridge,BayesianRidgeForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+bilstm,BiLSTMForecaster,deep_learning,aladdinpersson/Machine-Learning-Collection,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+chronos,ChronosForecaster,foundation_model,amazon-science/chronos-forecasting,Apache-2.0,-,amazon/chronos-t5-*,Apache-2.0,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+chronosbolt,ChronosBoltForecaster,foundation_model,amazon-science/chronos-forecasting,Apache-2.0,-,amazon/chronos-bolt-*,Apache-2.0,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+chronost5,ChronosT5Forecaster,foundation_model,amazon-science/chronos-forecasting,Apache-2.0,-,amazon/chronos-t5-*,Apache-2.0,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+cnn,CNNForecaster,deep_learning,aladdinpersson/Machine-Learning-Collection,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+crossformer,CrossFormerForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+croston,CrostonForecaster,statistical,pythia (own),Apache-2.0 (pythia),-,-,-,ok,
+cycleitransformer,CycleiTransformerForecaster,deep_learning,ACAT-SCUT/CycleNet,Apache-2.0,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+cyclenet,CycleNetForecaster,deep_learning,ACAT-SCUT/CycleNet,Apache-2.0,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+decisiontree,DecisionTreeForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+dlinear,DLinearForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+duet,DuetForecaster,deep_learning,decisionintelligence/DUET,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+elasticnet,ElasticNetForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+ets,ETSForecaster,statistical,pythia (wrapper),Apache-2.0 (pythia),statsmodels (BSD-3-Clause),-,-,ok,
+etsformer,ETSFormerForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+exponentialsmoothing,ExponentialSmoothingForecaster,statistical,pythia (wrapper),Apache-2.0 (pythia),statsmodels (BSD-3-Clause),-,-,ok,
+extratrees,ExtraTreesForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+fact,FACTForecaster,deep_learning,wanghq21/FACT,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+fedformer,FedFormerForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+film,FiLMForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+fits,FITSForecaster,deep_learning,VEWOXIC/FITS,Apache-2.0,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+frets,FreTSForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+garch,GArchForecaster,statistical,pythia (own),Apache-2.0 (pythia),-,-,-,ok,
+gpt4ts,GPT4TSForecaster,foundation_model,DAMO-DI-ML/NeurIPS2023-One-Fits-All,not distributed (no upstream licence),-,openai-community/gpt2,MIT,ok,only the pythia wrapper is included; users register the network class
+gradientboosting,GradientBoostingForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+gru,GRUForecaster,deep_learning,aladdinpersson/Machine-Learning-Collection,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+holt,HoltForecaster,statistical,pythia (wrapper),Apache-2.0 (pythia),statsmodels (BSD-3-Clause),-,-,ok,
+holtwinters,HoltwintersForecaster,statistical,pythia (wrapper),Apache-2.0 (pythia),statsmodels (BSD-3-Clause),-,-,ok,
+huber,HuberForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+imapa,IMAPAForecaster,statistical,pythia (own),Apache-2.0 (pythia),-,-,-,ok,
+informer,InFormerForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+itransformer,ITransformerForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+kairos,KairosForecaster,foundation_model,foundation-model-research/Kairos + huggingface/transformers,Apache-2.0,-,mldi-lab/Kairos_50m,Apache-2.0,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+kalmanfilter,KalmanFilterForecaster,statistical,pythia (own),Apache-2.0 (pythia),-,-,-,ok,
+kneighbors,KNeighborsForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+lars,LarsForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+lasso,LassoForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+ldlinear,LDlinearForecaster,deep_learning,ACAT-SCUT/CycleNet,Apache-2.0,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+lightgbm,LightGBMRegressionTreeForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause); lightgbm (MIT),-,-,ok,
+lightts,LightTSForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+linearregression,LinearRegressionForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+lstm,LSTMForecaster,deep_learning,aladdinpersson/Machine-Learning-Collection,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+mamba,MambaForecaster,deep_learning,pythia (own) + thuml/Time-Series-Library,Apache-2.0 (pythia) + MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+micn,MICNForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+moirai,Moirai2Forecaster,foundation_model,SalesforceAIResearch/uni2ts,Apache-2.0,uni2ts (Apache-2.0),Salesforce/moirai-2.0-R-*,CC-BY-NC-4.0,document,weights for non-commercial use only
+moiraimoe,MoiraiMoeForecaster,foundation_model,SalesforceAIResearch/uni2ts,Apache-2.0,uni2ts (Apache-2.0),Salesforce/moirai-moe-1.0-R-*,CC-BY-NC-4.0,document,weights for non-commercial use only
+moiraiv1,MoiraiForecaster,foundation_model,SalesforceAIResearch/uni2ts,Apache-2.0,uni2ts (Apache-2.0),Salesforce/moirai-1.1-R-*,CC-BY-NC-4.0,document,weights for non-commercial use only
+moment,MOMENTForecaster,foundation_model,moment-timeseries-foundation-model/moment,MIT,-,AutonLab/MOMENT-1-large,MIT,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+naivedrift,NaiveDriftForecaster,statistical,unit8co/darts (adapted),Apache-2.0,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+naivemean,NaiveMeanForecaster,statistical,unit8co/darts (adapted),Apache-2.0,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+naivemovingaverage,NaiveMovingAverageForecaster,statistical,unit8co/darts (adapted),Apache-2.0,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+naiveseasonal,NaiveSeasonalForecaster,statistical,unit8co/darts (adapted),Apache-2.0,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+nbeats,NBeatsForecaster,deep_learning,philipperemy/n-beats,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+nlinear,NLinearForecaster,deep_learning,cure-lab/LTSF-Linear,Apache-2.0,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+nonstationarytransformer,NonstationaryTransformerForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+omp,OrthogonalMatchingPursuitForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+passiveaggressive,PassiveAggressiveForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+patchmlp,PatchMLPForecaster,deep_learning,TangPeiwang/PatchMLP,not distributed (no upstream licence),-,-,-,ok,only the pythia wrapper is included; users register the network class
+patchtst,PatchTSTForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+prophet,ProphetForecaster,statistical,pythia (wrapper),Apache-2.0 (pythia),prophet (MIT),-,-,ok,
+pyraformer,PyraformerForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+randomforest,RandomForestForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+reformer,ReformerForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+resnet,ResNetForecaster,deep_learning,pythia (own),Apache-2.0 (pythia),-,-,-,ok,
+ridge,RidgeForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+rmlp,RMLPForecaster,deep_learning,ACAT-SCUT/CycleNet,Apache-2.0,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+rnn,RNNForecaster,deep_learning,aladdinpersson/Machine-Learning-Collection,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+sarima,SArimaForecaster,statistical,pythia (wrapper),Apache-2.0 (pythia),statsmodels (BSD-3-Clause),-,-,ok,
+scinet,SCINetForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+segrnn,SegRNNForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+seq2seq,Seq2seqForecaster,deep_learning,bentrevett/pytorch-seq2seq,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+sgdregressor,SGDRegressorForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+simmtm,SimMTMForecaster,deep_learning,thuml/SimMTM,not distributed (no upstream licence),-,-,-,ok,only the pythia wrapper is included; users register the network class
+simpleexpsmoothing,SimpleExpSmoothingForecaster,statistical,pythia (wrapper),Apache-2.0 (pythia),statsmodels (BSD-3-Clause),-,-,ok,
+simpletm,SimpleTMForecaster,deep_learning,vsingh-group/SimpleTM,not distributed (no upstream licence),-,-,-,ok,only the pythia wrapper is included; users register the network class
+sparsetsf,SparseTSFForecaster,deep_learning,lss-1138/SparseTSF,Apache-2.0,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+sundial,SundialForecaster,foundation_model,thuml/Sundial (HF remote code),Apache-2.0,transformers (Apache-2.0),thuml/sundial-base-128m,Apache-2.0,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+svr,SVRForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause),-,-,ok,
+tbats,TBATSForecaster,statistical,intive-DataScience/tbats,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+tcn,TCNForecaster,deep_learning,locuslab/TCN,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+tft,TFTForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+theta,ThetaForecaster,statistical,pythia (wrapper),Apache-2.0 (pythia),statsmodels (BSD-3-Clause),-,-,ok,
+tide,TiDEForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+timekan,TimeKANForecaster,deep_learning,huangst21/TimeKAN,Apache-2.0,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+timellm,TimesLLMForecaster,foundation_model,KimMeen/Time-LLM,Apache-2.0,-,LLM backbone: BERT / GPT-2 / LLaMA (configurable),Apache-2.0 / MIT / LLaMA licence (research only),document,LLaMA backbone is research-only; default config uses BERT
+timemixer,TimeMixerForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+timer,TimerForecaster,foundation_model,thuml/Large-Time-Series-Model (HF remote code),MIT,transformers (Apache-2.0),thuml/timer-base-84m,Apache-2.0,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+timesfm,TimesFMForecaster,foundation_model,google-research/timesfm,Apache-2.0,-,google/timesfm-*,Apache-2.0,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+timesfmv1,TimesFMV1Forecaster,foundation_model,google-research/timesfm,Apache-2.0,-,google/timesfm-1.0-200m-pytorch,Apache-2.0,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+timesfmv2,TimesFMV2Forecaster,foundation_model,google-research/timesfm,Apache-2.0,-,google/timesfm-2.0-500m-pytorch,Apache-2.0,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+timesnet,TimesNetForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+timexer,TimeXerForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+tirex,TiRexForecaster,foundation_model,pythia (wrapper),Apache-2.0 (pythia),tirex-ts (NXAI Community License),NX-AI/TiRex,NXAI Community License,document,uses the optional package tirex-ts (pythia[tirex]). Package and weights: commercial licence needed above EUR 100M revenue
+toto,TotoFMForecaster,foundation_model,DataDog/toto,Apache-2.0,-,Datadog/Toto-Open-Base-1.0,Apache-2.0,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+transformer,TransformerForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+tsmixer,TSMixerForecaster,deep_learning,thuml/Time-Series-Library,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+unitime,UniTimeForecaster,foundation_model,liuxu77/UniTime,Apache-2.0,-,openai-community/gpt2,MIT,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+units,UniTSForecaster,foundation_model,mims-harvard/UniTS,MIT,-,-,-,ok,include upstream licence text (THIRD_PARTY_LICENSES)
+var,VARForecaster,statistical,pythia (wrapper),Apache-2.0 (pythia),statsmodels (BSD-3-Clause),-,-,ok,
+xgboost,XGBoostForecaster,machine_learning,pythia (wrapper),Apache-2.0 (pythia),scikit-learn (BSD-3-Clause); xgboost (Apache-2.0),-,-,ok,

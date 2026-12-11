@@ -1,0 +1,157 @@
+# This file includes code adapted from the toto Time-Series Foundation Model
+# (https://github.com/DataDog/toto)
+# 
+# Copyright 2025 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# 
+# Modified by the pythia authors.
+# Changes: merged selected routines from toto modules and refactored 
+# for further integration with custom forecasting API.
+
+
+from functools import reduce
+from typing import NamedTuple
+
+import numpy as np
+import torch
+import torch.utils.data
+from einops import repeat
+from jaxtyping import Bool, Float, Int, Shaped
+
+
+def pad_array(
+    values: Shaped[torch.Tensor, "*batch variates series_len"],  # noqa: F722
+    patch_stride: int,
+) -> Shaped[torch.Tensor, "*batch variates padded_length"]:  # noqa: F722
+    """
+    Makes sure that the series length is divisible by the patch_stride
+    by adding left-padding.
+    """
+    if isinstance(values, np.ndarray):
+        values = torch.from_numpy(values)
+    series_len = values.shape[-1]
+    # left-pad the time series to make sure we can divide it into patches.
+    padded_length = int(np.ceil(series_len / patch_stride) * patch_stride)
+    if values.ndim == 2:  # variates series_len
+        padded_values = torch.zeros((values.shape[0], padded_length), dtype=values.dtype, device=values.device)
+    elif values.ndim == 3:  # batch variates series_len
+        padded_values = torch.zeros(
+            (values.shape[0], values.shape[1], padded_length),
+            dtype=values.dtype,
+            device=values.device,
+        )
+    else:
+        raise ValueError(f"Unsupported number of dimensions: {values.ndim}")
+    padded_values[..., -series_len:] = values
+
+    return padded_values
+
+
+def pad_id_mask(
+    id_mask: Int[torch.Tensor, "*batch variates series_len"],  # noqa: F722
+    patch_stride: int,
+) -> Int[torch.Tensor, "*batch variates padded_length"]:  # noqa: F722
+    """
+    Makes sure that the series length is divisible by the patch_stride
+    by adding left-padding to the id mask. It does this by repeating
+    the leftmost value of the id mask for each variate
+    """
+    series_len = id_mask.shape[-1]
+    # left-pad the time series to make sure we can divide it into patches.
+    padded_length = int(np.ceil(series_len / patch_stride) * patch_stride)
+    padding_amount = padded_length - series_len
+    left_edge: Int[torch.Tensor, "*batch variates"] = id_mask[..., 0]  # noqa: F722
+    if id_mask.ndim == 2:  # variates series_len
+        # repeat the left edge of the id mask for padding_amount
+        padding = repeat(
+            left_edge,
+            "variates -> variates padding_amount",
+            padding_amount=padding_amount,
+        )
+        id_mask = torch.cat([padding, id_mask], dim=1)
+    elif id_mask.ndim == 3:  # batch variates series_len
+        # repeat the left edge of the id mask for padding_amount
+        padding = repeat(
+            left_edge,
+            "batch variates -> batch variates padding_amount",
+            padding_amount=padding_amount,
+        )
+        id_mask = torch.cat([padding, id_mask], dim=2)
+    else:
+        raise ValueError(f"Unsupported number of dimensions: {id_mask.ndim}")
+
+    return id_mask
+
+
+class MaskedTimeseries(NamedTuple):
+    # Note: "*batch" indicates the batch dimension is optional.
+    series: Float[torch.Tensor, "*batch variates series_len"]  # noqa: F722
+    """
+    The time series data.
+    """
+
+    padding_mask: Bool[torch.Tensor, "*batch variates series_len"]  # noqa: F722
+    """
+    A mask that indicates which values are padding. If padding_mask[..., i] is True,
+    then series[..., i] is _NOT_ padding; i.e., it's a valid value in the time series.
+    """
+
+    id_mask: Int[torch.Tensor, "*batch variates #series_len"]  # noqa: F722
+    """
+    A mask that indicates the group ID of each variate. Any
+    variates with the same ID are considered to be part of the same multivariate
+    time series, and can attend to each other.
+
+    Note: the #series_len dimension can be 1 if the IDs should
+    be broadcast across the time dimension.
+    """
+
+    timestamp_seconds: Int[torch.Tensor, "*batch variates series_len"]  # noqa: F722
+    """
+    A POSIX timestamp in seconds for each time step in the series.
+    """
+
+    time_interval_seconds: Int[torch.Tensor, "*batch variates"]  # noqa: F722
+    """
+    The time frequency of each variate in seconds
+    """
+
+    def to(self, device: torch.device) -> "MaskedTimeseries":
+        return MaskedTimeseries(
+            series=self.series.to(device),
+            padding_mask=self.padding_mask.to(device),
+            id_mask=self.id_mask.to(device),
+            timestamp_seconds=self.timestamp_seconds.to(device),
+            time_interval_seconds=self.time_interval_seconds.to(device),
+        )
+
+
+def is_extreme_value(t: torch.Tensor) -> torch.Tensor:
+    if torch.is_floating_point(t):
+        max_value = torch.finfo(t.dtype).max
+    else:
+        max_value = torch.iinfo(t.dtype).max
+
+    return reduce(
+        torch.logical_or,
+        (
+            torch.isinf(t),
+            torch.isnan(t),
+            t.abs() >= max_value / 2,
+        ),
+    )
+
+
+def replace_extreme_values(t: torch.Tensor, replacement: float = 0.0) -> torch.Tensor:
+    return torch.where(is_extreme_value(t), torch.tensor(replacement, dtype=t.dtype, device=t.device), t)
