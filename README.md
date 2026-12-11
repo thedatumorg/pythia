@@ -7,7 +7,26 @@
 
 <p align="center"><b>Time-series forecasting in Python: 100 models, one API.</b></p>
 
-<p align="center"><a href="https://thedatumorg.github.io/pythia/">Documentation</a></p>
+<p align="center">
+  <a href="https://thedatumorg.github.io/pythia/installation.html"><img src="https://img.shields.io/badge/python-3.10%E2%80%933.12-3776AB?logo=python&logoColor=white" alt="Python 3.10 to 3.12"></a>
+  <a href="https://github.com/thedatumorg/pythia/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-4c1" alt="License: Apache-2.0"></a>
+  <a href="https://github.com/thedatumorg/pythia/actions/workflows/docs.yml"><img src="https://github.com/thedatumorg/pythia/actions/workflows/docs.yml/badge.svg?branch=main" alt="Documentation build"></a>
+  <a href="https://github.com/thedatumorg/pythia/blob/main/CHANGELOG.md"><img src="https://img.shields.io/badge/status-alpha-f7a600" alt="Status: alpha"></a>
+</p>
+
+<p align="center">
+  <a href="https://thedatumorg.github.io/pythia/">Documentation</a> ·
+  <a href="https://thedatumorg.github.io/pythia/getting_started.html">Getting started</a> ·
+  <a href="https://thedatumorg.github.io/pythia/models/">Models</a> ·
+  <a href="https://thedatumorg.github.io/pythia/examples/">Examples</a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thedatumorg/pythia/main/docs/_static/readme-forecasts-dark.svg">
+    <img src="https://raw.githubusercontent.com/thedatumorg/pythia/main/docs/_static/readme-forecasts-light.svg" alt="Monthly CO2 at Mauna Loa forecast by Theta, Ridge, PatchTST and Chronos-Bolt through the same API" width="100%">
+  </picture>
+</p>
 
 pythia brings 100 forecasting models together behind a single scikit-learn-style interface. Every model is created by name,
 trained with `fit`, and evaluated with `predict` / `rolling_predict`. Probabilistic models also return
