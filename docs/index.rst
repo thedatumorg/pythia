@@ -115,6 +115,21 @@ If pythia helps your research, please cite it:
      url    = {https://github.com/thedatumorg/pythia}
    }
 
+Affiliations
+------------
+
+pythia is developed by researchers at:
+
+.. raw:: html
+
+   <div class="px-affiliations">
+     <a href="https://www.auth.gr/en/" title="Aristotle University of Thessaloniki">
+       <img class="only-light" src="_static/affiliations/auth-light.png" alt="Aristotle University of Thessaloniki">
+       <img class="only-dark" src="_static/affiliations/auth-dark.png" alt="Aristotle University of Thessaloniki"></a>
+     <a href="https://www.osu.edu/" title="The Ohio State University">
+       <img src="_static/affiliations/osu-seal.svg" alt="The Ohio State University"></a>
+   </div>
+
 .. toctree::
    :hidden:
    :maxdepth: 2

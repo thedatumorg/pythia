@@ -136,3 +136,10 @@ a.sd-stretched-link:hover ~ *, .sd-card:hover {
 
 /* landing page uses the full width (no sidebars) */
 .bd-page-width:has(.px-hero) .bd-article-container { max-width: 72rem; }
+
+/* Affiliations row on the home page */
+.px-affiliations { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem 3.5rem; margin: 1.25rem 0 2rem; }
+.px-affiliations a { display: inline-flex; }
+.px-affiliations img { height: 84px; width: auto; background: transparent !important; filter: none !important; }
+html[data-theme="light"] .px-affiliations .only-dark,
+html[data-theme="dark"] .px-affiliations .only-light { display: none; }
