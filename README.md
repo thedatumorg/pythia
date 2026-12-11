@@ -23,8 +23,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thedatumorg/pythia/main/docs/_static/readme-forecasts-dark.svg">
-    <img src="https://raw.githubusercontent.com/thedatumorg/pythia/main/docs/_static/readme-forecasts-light.svg" alt="Monthly CO2 at Mauna Loa forecast by Theta, Ridge, PatchTST and Chronos-Bolt through the same API" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thedatumorg/pythia/main/docs/_static/readme-banner-dark.svg">
+    <img src="https://raw.githubusercontent.com/thedatumorg/pythia/main/docs/_static/readme-banner-light.svg" alt="pythia: one API, 100 forecasters" width="100%">
   </picture>
 </p>
 

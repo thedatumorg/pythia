@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 515" role="img" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+     aria-label="pythia: one API, 100 forecasters. Statistical, machine-learning, deep-learning and foundation models.">
+  <defs>
+    <linearGradient id="brand" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+    <radialGradient id="glow-a" cx="0.1" cy="0.9" r="0.55"><stop offset="0" stop-color="#7c3aed" stop-opacity="0.12"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow-b" cx="0.85" cy="0.2" r="0.6"><stop offset="0" stop-color="#2563eb" stop-opacity="0.1"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></radialGradient>
+    <clipPath id="card"><rect x="1" y="1" width="1198" height="408" rx="24"/></clipPath>
+  </defs>
+  <rect x="1" y="1" width="1198" height="408" rx="24" fill="#ffffff" stroke="#e4e4ef" stroke-width="2"/>
+  <g clip-path="url(#card)"><rect width="1200" height="410" fill="url(#glow-a)"/><rect width="1200" height="410" fill="url(#glow-b)"/></g>
+  <text x="56" y="84" font-size="15" font-weight="700" letter-spacing="2.2" fill="#6d28d9">TIME-SERIES FORECASTING IN PYTHON · V0.1 ALPHA</text>
+  <text x="54" y="150" font-size="58" font-weight="800" fill="#111827">One API.</text>
+  <text x="54" y="216" font-size="58" font-weight="800" fill="url(#brand)">100 forecasters.</text>
+  <text font-size="20" fill="#4b5563">
+    <tspan x="56" y="268">Statistical, machine-learning, deep-learning and</tspan>
+    <tspan x="56" y="296">foundation models with fit / predict, point and</tspan>
+    <tspan x="56" y="324">quantile forecasts, and a built-in benchmark.</tspan>
+  </text>
+  <rect x="56" y="346" width="482" height="40" rx="9" fill="#f6f7fb" stroke="#e4e4ef" stroke-width="1.5"/>
+  <text x="74" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#111827"><tspan fill="#6d28d9">$ </tspan>pip install "pythia[all]==0.1.0a1"</text>
+  <svg x="630" y="28" width="530" height="360" viewBox="0 0 560 380">
+  <defs><linearGradient id="chart-g" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+  <g stroke="#94a3b8" stroke-opacity="0.25"><line x1="16" x2="544" y1="40" y2="40"/><line x1="16" x2="544" y1="115" y2="115"/><line x1="16" x2="544" y1="190" y2="190"/><line x1="16" x2="544" y1="265" y2="265"/><line x1="16" x2="544" y1="340" y2="340"/></g>
+  <rect x="409.2" y="40" width="134.8" height="300" fill="#7c3aed" fill-opacity="0.04"/>
+  <line x1="409.2" x2="409.2" y1="28" y2="340" stroke="#94a3b8" stroke-dasharray="4 5"/>
+  <path d="M409.2,261.5 L420.4,249.3 L431.7,259.8 L442.9,210.0 L454.1,214.4 L465.4,193.3 L476.6,150.6 L487.8,88.7 L499.1,76.0 L510.3,147.0 L521.5,187.8 L532.8,220.7 L544.0,183.3 L544.0,278.1 L532.8,300.0 L521.5,270.9 L510.3,234.6 L499.1,173.3 L487.8,175.8 L476.6,218.6 L465.4,247.5 L454.1,259.5 L442.9,250.1 L431.7,288.5 L420.4,274.1 L409.2,261.5 Z" fill="url(#chart-g)" fill-opacity="0.18"/>
+  <path d="M409.2,261.5 L420.4,255.5 L431.7,266.9 L442.9,220.0 L454.1,225.6 L465.4,206.9 L476.6,167.6 L487.8,110.5 L499.1,100.4 L510.3,168.9 L521.5,208.6 L532.8,240.5 L544.0,207.0 L544.0,254.4 L532.8,280.2 L521.5,250.1 L510.3,212.7 L499.1,149.0 L487.8,154.0 L476.6,201.6 L465.4,233.9 L454.1,248.2 L442.9,240.1 L431.7,281.3 L420.4,267.9 L409.2,261.5 Z" fill="url(#chart-g)" fill-opacity="0.30"/>
+  <path d="M16.0,316.7 L27.2,325.3 L38.5,291.6 L49.7,296.5 L60.9,292.2 L72.2,251.1 L83.4,224.8 L94.6,223.6 L105.9,262.2 L117.1,297.1 L128.3,322.8 L139.6,303.8 L150.8,301.4 L162.0,314.8 L173.3,287.9 L184.5,296.5 L195.7,287.3 L207.0,243.2 L218.2,208.9 L229.4,200.3 L240.7,262.2 L251.9,289.7 L263.1,319.7 L274.4,303.2 L285.6,289.1 L296.9,300.1 L308.1,260.9 L319.3,267.1 L330.6,252.4 L341.8,220.5 L353.0,174.0 L364.3,167.2 L375.5,226.0 L386.7,260.3 L398.0,287.9 L409.2,261.5" fill="none" stroke="#64748b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M409.2,261.5 L420.4,261.7 L431.7,274.1 L442.9,230.0 L454.1,236.9 L465.4,220.4 L476.6,184.6 L487.8,132.3 L499.1,124.7 L510.3,190.8 L521.5,229.4 L532.8,260.3 L544.0,230.7" fill="none" stroke="url(#chart-g)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="399.2" y="24" text-anchor="end" font-family="sans-serif" font-size="17" fill="#94a3b8">history</text>
+  <text x="419.2" y="24" font-family="sans-serif" font-size="17" font-weight="600" fill="#8b5cf6">forecast</text>
+</svg>
+  <text x="120" y="470" text-anchor="middle" font-size="34" font-weight="800" fill="#6d28d9">100</text><text x="120" y="498" text-anchor="middle" font-size="16" fill="#4b5563">models</text><text x="360" y="470" text-anchor="middle" font-size="34" font-weight="800" fill="#6d28d9">4</text><text x="360" y="498" text-anchor="middle" font-size="16" fill="#4b5563">families</text><path d="M240,436 v60" stroke="#e5e7eb"/><text x="600" y="470" text-anchor="middle" font-size="34" font-weight="800" fill="#6d28d9">30</text><text x="600" y="498" text-anchor="middle" font-size="16" fill="#4b5563">metrics</text><path d="M480,436 v60" stroke="#e5e7eb"/><text x="840" y="470" text-anchor="middle" font-size="34" font-weight="800" fill="#6d28d9">2</text><text x="840" y="498" text-anchor="middle" font-size="16" fill="#4b5563">CLI tools</text><path d="M720,436 v60" stroke="#e5e7eb"/><text x="1080" y="470" text-anchor="middle" font-size="34" font-weight="800" fill="#6d28d9">1</text><text x="1080" y="498" text-anchor="middle" font-size="16" fill="#4b5563">API</text><path d="M960,436 v60" stroke="#e5e7eb"/>
+</svg>
