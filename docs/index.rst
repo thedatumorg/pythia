@@ -7,12 +7,12 @@ pythia
 
    <section class="px-hero">
      <div class="px-hero-text">
-       <p class="px-eyebrow">Time-series forecasting in Python &middot; v0.1 alpha</p>
+       <p class="px-eyebrow">Time-series forecasting in Python</p>
        <h1>One API.<br><span>100 forecasters.</span></h1>
        <p class="px-lead">Statistical, machine-learning, deep-learning and foundation models with
        <code>fit</code> / <code>predict</code>, point and quantile forecasts, and a benchmark you can
        run from the command line.</p>
-       <div class="px-install"><span class="px-prompt">$</span> pip install "pythia[all]==0.1.0"</div>
+       <div class="px-install"><span class="px-prompt">$</span> pip install "pythia[all]"</div>
        <div class="px-actions">
          <a class="px-btn px-btn-primary" href="getting_started.html">Get started &rarr;</a>
          <a class="px-btn" href="models/index.html">Browse models</a>

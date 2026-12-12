@@ -47,10 +47,21 @@ def _importable(names):
 
 
 def test_list_models_matches_registry():
-    assert _importable(pf.list_models()) == set(pf.REGISTRY)
-    for family in ("statistical", "machine_learning", "deep_learning", "foundation_model"):
-        for name in _importable(pf.list_models(family)):
-            assert pf.REGISTRY[name].get_class_tag("family") == family
+    # in a fresh process: creating a model whose extra is missing (as the contract tests do)
+    # can leave it registered in this one
+    res = _run("""
+import json, logging; logging.disable(logging.CRITICAL)
+import pythia.forecasting as pf
+skipped = {m.removeprefix("pythia.forecasting.") for m in pf.unavailable_models()}
+def importable(names):
+    return sorted(n for n in names if pf._MODEL_INDEX[n][0].lstrip(".") not in skipped)
+wrong_family = [n for f in ("statistical", "machine_learning", "deep_learning", "foundation_model")
+                for n in importable(pf.list_models(f)) if pf.REGISTRY[n].get_class_tag("family") != f]
+print(json.dumps({"listed": importable(pf.list_models()), "registry": sorted(pf.REGISTRY),
+                  "wrong_family": wrong_family}))
+""")
+    assert res["listed"] == res["registry"]
+    assert res["wrong_family"] == []
 
 
 def test_class_exports_resolve_to_registered_classes():
@@ -153,6 +164,8 @@ def test_broken_third_party_import_is_attributed_to_its_package():
 # ---------------------------------------------------------------------------
 def test_external_model_needs_user_code_then_works(monkeypatch):
     torch = pytest.importorskip("torch")
+    if pf.missing_dependencies("simpletm"):  # torch alone (fm or tirex extra) is not the dl extra
+        pytest.skip(f"simpletm needs {pf.missing_dependencies('simpletm')}")
     from pythia.datasets import load_airpassengers
     from pythia.forecasting.models import _external
     monkeypatch.setattr(_external, "_REGISTERED", {})

@@ -3,7 +3,8 @@ import pandas as pd
 import numpy as np
 import time
 from sklearn.tree import DecisionTreeRegressor
-from sklearn.linear_model import LinearRegression, Ridge, Lasso, ElasticNet, HuberRegressor, SGDRegressor, PassiveAggressiveRegressor, BayesianRidge, OrthogonalMatchingPursuit, ARDRegression, Lars
+import sklearn
+from sklearn.linear_model import LinearRegression, Ridge, Lasso, ElasticNet, HuberRegressor, SGDRegressor, BayesianRidge, OrthogonalMatchingPursuit, ARDRegression, Lars
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.svm import SVR
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor, ExtraTreesRegressor, AdaBoostRegressor
@@ -24,6 +25,22 @@ from ..base import BaseForecaster
 import logging
 
 logger = logging.getLogger(__name__)
+
+_SKLEARN_VERSION = tuple(int(p) for p in sklearn.__version__.split(".")[:2])
+
+
+def _passive_aggressive(C, max_iter, tol, random_state):
+    """Passive-aggressive (PA-I) regressor for the installed scikit-learn.
+
+    scikit-learn 1.8 deprecated ``PassiveAggressiveRegressor`` (removed in 1.10) in favour of
+    ``SGDRegressor(learning_rate="pa1")``, which gives the same predictions.
+    """
+    if _SKLEARN_VERSION >= (1, 8):
+        return SGDRegressor(loss="epsilon_insensitive", penalty=None, learning_rate="pa1", eta0=C,
+                            max_iter=max_iter, tol=tol, random_state=random_state)
+    from sklearn.linear_model import PassiveAggressiveRegressor
+    return PassiveAggressiveRegressor(C=C, max_iter=max_iter, tol=tol, random_state=random_state)
+
 
 # look-back window used when a forecaster is created without seq_len (same default as the DL models)
 DEFAULT_SEQ_LEN = 96
@@ -267,7 +284,7 @@ class SklearnForecaster(BaseForecaster):
                 tol=self.model_config.get("sgd_tol", 1e-3),
                 random_state=self.random_state,
             ),
-            "PassiveAggressive": lambda: PassiveAggressiveRegressor(
+            "PassiveAggressive": lambda: _passive_aggressive(
                 C=self.model_config.get("pa_C", 1.0),
                 max_iter=self.model_config.get("pa_max_iter", 500),
                 tol=self.model_config.get("pa_tol", 1e-3),

@@ -45,7 +45,7 @@ def banner(c):
   </defs>
   <rect x="1" y="1" width="1198" height="408" rx="24" fill="{c["card"]}" stroke="{c["border"]}" stroke-width="2"/>
   <g clip-path="url(#card)"><rect width="1200" height="410" fill="url(#glow-a)"/><rect width="1200" height="410" fill="url(#glow-b)"/></g>
-  <text x="56" y="84" font-size="15" font-weight="700" letter-spacing="2.2" fill="{c["eyebrow"]}">TIME-SERIES FORECASTING IN PYTHON · V0.1 ALPHA</text>
+  <text x="56" y="84" font-size="15" font-weight="700" letter-spacing="2.2" fill="{c["eyebrow"]}">TIME-SERIES FORECASTING IN PYTHON</text>
   <text x="54" y="150" font-size="58" font-weight="800" fill="{c["ink"]}">One API.</text>
   <text x="54" y="216" font-size="58" font-weight="800" fill="url(#brand)">100 forecasters.</text>
   <text font-size="20" fill="{c["muted"]}">
@@ -54,7 +54,7 @@ def banner(c):
     <tspan x="56" y="324">quantile forecasts, and a built-in benchmark.</tspan>
   </text>
   <rect x="56" y="346" width="482" height="40" rx="9" fill="{c["box"]}" stroke="{c["border"]}" stroke-width="1.5"/>
-  <text x="74" y="372" font-family="{MONO}" font-size="17" fill="{c["ink"]}"><tspan fill="{c["eyebrow"]}">$ </tspan>pip install "pythia[all]==0.1.0"</text>
+  <text x="74" y="372" font-family="{MONO}" font-size="17" fill="{c["ink"]}"><tspan fill="{c["eyebrow"]}">$ </tspan>pip install "pythia[all]"</text>
   <svg x="630" y="28" width="530" height="360" viewBox="0 0 560 380">{chart()}</svg>
   {"".join(stats)}
 </svg>
