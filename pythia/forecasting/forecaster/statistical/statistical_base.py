@@ -1,4 +1,5 @@
 import gc
+import inspect
 import pandas as pd
 import numpy as np
 from statsmodels.tsa.arima.model import ARIMA
@@ -1082,8 +1083,10 @@ class StatisticalForecaster(BaseForecaster):
             q = self._quantiles_from_intervals(bounds)
         elif self.model_type in ("ets", "autoets", "exponentialsmoothing", "holtwinters", "holt", "simpleexpsmoothing"):
             # simulated future paths (ETS: statsmodels' get_prediction fails on array input)
+            # statsmodels 0.15 renamed simulate(random_state=...) to rng=...
+            seed = "rng" if "rng" in inspect.signature(model_fit.simulate).parameters else "random_state"
             paths = model_fit.simulate(H, anchor="end", repetitions=self._simulation_repetitions(),
-                                       random_state=self.random_state)
+                                       **{seed: self.random_state})
             q = self._quantiles_from_samples(np.asarray(paths).reshape(H, -1), axis=1)
         elif self.model_type in ("kalman", "kalmanfilter", "kalman_filter"):
             q = self._quantiles_from_gaussian(model_fit.predict(H), np.sqrt(model_fit.predict_variance(H)))

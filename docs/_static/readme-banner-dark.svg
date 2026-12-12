@@ -8,7 +8,7 @@
   </defs>
   <rect x="1" y="1" width="1198" height="408" rx="24" fill="#151b23" stroke="#30363d" stroke-width="2"/>
   <g clip-path="url(#card)"><rect width="1200" height="410" fill="url(#glow-a)"/><rect width="1200" height="410" fill="url(#glow-b)"/></g>
-  <text x="56" y="84" font-size="15" font-weight="700" letter-spacing="2.2" fill="#a78bfa">TIME-SERIES FORECASTING IN PYTHON · V0.1 ALPHA</text>
+  <text x="56" y="84" font-size="15" font-weight="700" letter-spacing="2.2" fill="#a78bfa">TIME-SERIES FORECASTING IN PYTHON</text>
   <text x="54" y="150" font-size="58" font-weight="800" fill="#f0f6fc">One API.</text>
   <text x="54" y="216" font-size="58" font-weight="800" fill="url(#brand)">100 forecasters.</text>
   <text font-size="20" fill="#9198a1">
@@ -17,7 +17,7 @@
     <tspan x="56" y="324">quantile forecasts, and a built-in benchmark.</tspan>
   </text>
   <rect x="56" y="346" width="482" height="40" rx="9" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
-  <text x="74" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#f0f6fc"><tspan fill="#a78bfa">$ </tspan>pip install "pythia[all]==0.1.0"</text>
+  <text x="74" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#f0f6fc"><tspan fill="#a78bfa">$ </tspan>pip install "pythia[all]"</text>
   <svg x="630" y="28" width="530" height="360" viewBox="0 0 560 380">
   <defs><linearGradient id="chart-g" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
   <g stroke="#94a3b8" stroke-opacity="0.25"><line x1="16" x2="544" y1="40" y2="40"/><line x1="16" x2="544" y1="115" y2="115"/><line x1="16" x2="544" y1="190" y2="190"/><line x1="16" x2="544" y1="265" y2="265"/><line x1="16" x2="544" y1="340" y2="340"/></g>

@@ -1,0 +1,75 @@
+# Tests: on every push to main and every pull request, and before each release (release.yml calls it).
+# Each job builds the wheel, installs it in a fresh environment the way a user would
+# (pip install "pythia[extra]", newest versions pip finds) and runs the test suite against
+# the installed package, so a new release of a dependency that breaks pythia shows up here.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}, ${{ matrix.extra }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.11", "3.12"]
+        # each extra on its own: pip resolves different dependency versions for each
+        extra: [core, stats, ml, dl, fm, tirex, all]
+        include:
+          - {os: macos-latest, python: "3.10", extra: core}
+          - {os: macos-latest, python: "3.12", extra: core}
+          - {os: macos-latest, python: "3.12", extra: all}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Build the wheel
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel
+
+      # On Linux, CPU builds of PyTorch (the runners have no GPU and the CUDA wheels are
+      # several GB): the CPU index's "+cpu" builds outrank PyPI's for the same version.
+      - name: Install the wheel with the extra
+        shell: bash
+        run: |
+          wheel=$(ls dist/pythia-*.whl)
+          spec="$wheel"
+          [[ "${{ matrix.extra }}" != core ]] && spec="pythia[${{ matrix.extra }}] @ file://$PWD/$wheel"
+          extra_index=()
+          [[ "$RUNNER_OS" == Linux ]] && extra_index=(--extra-index-url https://download.pytorch.org/whl/cpu)
+          python -m pip install "${extra_index[@]}" "$spec" pytest
+          python -m pip freeze
+
+      # The tests run from a copy outside the checkout so that they import the installed
+      # package, not the source tree.
+      - name: Test the installed package
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/t"
+          cp -r tests "$RUNNER_TEMP/t/"
+          cd "$RUNNER_TEMP/t"
+          python -m pytest tests -q -p no:cacheprovider -W ignore \
+            --deselect tests/test_package.py::test_index_is_up_to_date
+
+      - name: Check that the model index is up to date
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.11' && matrix.extra == 'core'
+        run: python -m pytest tests/test_package.py::test_index_is_up_to_date -q

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pythia"
-version = "0.1.0"
+version = "0.1.1"
 description = "Time-series forecasting: statistical, machine-learning, deep-learning and foundation models behind one API"
 readme = "README.md"
 requires-python = ">=3.10,<3.13"  # NumPy 1.x and torch < 2.5 have no wheels for 3.13
@@ -26,12 +26,13 @@ classifiers = [
 # Core dependencies: enough for the statistical (statsmodels-based) and scikit-learn
 # forecasters. Everything else is an optional extra; a forecaster whose packages are
 # missing is skipped at import time and listed by pythia.forecasting.unavailable_models().
+# Upper bounds stop at the newest release tested (tests.yml): raise one after its tests pass.
 dependencies = [
   "numpy>=1.24,<2.0",
-  "pandas>=2.0",
-  "scipy>=1.10",
-  "scikit-learn>=1.3",
-  "statsmodels>=0.14",
+  "pandas>=2.0,<3.1",
+  "scipy>=1.10,<1.18",
+  "scikit-learn>=1.3,<1.11",
+  "statsmodels>=0.14,<0.16",
   "pyarrow>=12,<26",  # Parquet output of the benchmark; pyarrow 26 needs NumPy 2
 ]
 
@@ -47,9 +48,10 @@ pythia-predict = "pythia.bench.run_predict:main"
 [project.optional-dependencies]
 # Each extra enables a model family; a forecaster whose packages are missing is skipped
 # at import time and listed by pythia.forecasting.unavailable_models().
-stats = ["pmdarima>=2.0", "prophet>=1.1"]
-ml = ["lightgbm>=4.0", "xgboost>=2.0"]
-dl = ["torch>=2.0", "einops>=0.7", "reformer-pytorch>=1.4", "sympy", "PyWavelets", "seaborn"]
+stats = ["pmdarima>=2.0,<2.2", "prophet>=1.1,<1.7"]
+ml = ["lightgbm>=4.0,<4.8", "xgboost>=2.0,<3.5"]
+dl = ["torch>=2.0,<2.16", "einops>=0.7,<0.9", "reformer-pytorch>=1.4,<1.5", "sympy<1.15", "PyWavelets<1.11",
+      "seaborn<0.14"]
 # Mamba needs CUDA-compiled kernels; kept separate so `pythia[dl]` installs everywhere
 mamba = ["mamba-ssm"]
 # TiRex: NXAI's own package, under the NXAI Community License (not open source), so not part of `all`
@@ -58,20 +60,20 @@ fm = [
   # upper bounds follow uni2ts 2.0 (Moirai), which pins torch < 2.5, numpy 1.26, scipy 1.11 and
   # datasets 2.17; without them pip cannot resolve the extra in a fresh environment
   "torch>=2.1,<2.5",
-  "einops>=0.7",
+  "einops>=0.7,<0.9",
   "transformers>=4.40,<4.41",  # Timer / Sundial remote code breaks on newer releases (DynamicCache API)
   "tokenizers>=0.19,<0.20",
   "accelerate<1.0",  # transformers needs it for device_map (Chronos)
   "huggingface-hub>=0.23,<1.0",
-  "safetensors",
+  "safetensors<0.9",
   "jaxtyping>=0.2.24,<0.3",
-  "rotary-embedding-torch",
+  "rotary-embedding-torch<0.9",
   "timm>=0.9,<1.1",
   "datasets>=2.17,<2.18",
-  "uni2ts>=2.0",  # Moirai 2.0 (uni2ts.model.moirai2)
-  "matplotlib",
-  "hydra-core>=1.3",
-  "omegaconf",
+  "uni2ts>=2.0,<2.1",  # Moirai 2.0 (uni2ts.model.moirai2)
+  "matplotlib<3.12",
+  "hydra-core>=1.3,<1.4",
+  "omegaconf<2.4",
   "lightning>=2.0,<2.4",
   # with SciPy 1.11 (above), pmdarima (stats extra) stays at 2.0.x, which still passes
   # check_array(force_all_finite=...), removed in scikit-learn 1.8
