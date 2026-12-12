@@ -5,12 +5,7 @@ pythia requires Python 3.10, 3.11 or 3.12.
 
 .. code-block:: bash
 
-   pip install pythia==0.1.0a1
-
-.. note::
-
-   0.1.0a1 is a test release. pip skips test releases unless the version is given, so keep
-   ``==0.1.0a1``, also with extras: ``pip install "pythia[all]==0.1.0a1"``.
+   pip install pythia
 
 The core install (NumPy, pandas, SciPy, scikit-learn, statsmodels) runs the statistical and
 scikit-learn forecasters. Other model families need optional extras:
@@ -46,7 +41,7 @@ scikit-learn forecasters. Other model families need optional extras:
 
 .. code-block:: bash
 
-   pip install "pythia[dl,fm]==0.1.0a1"        # quote the brackets in zsh
+   pip install "pythia[dl,fm]"        # quote the brackets in zsh
 
 Each extra works on its own: with only the core install, or with ``stats`` or ``ml``, PyTorch is
 never imported and ``pythia-bench`` / ``pythia-predict`` run the statistical and machine-learning
@@ -60,7 +55,7 @@ Notes:
   and follows the pins of ``uni2ts`` 2.0 (Moirai): ``torch`` below 2.5, NumPy 1.26, SciPy 1.11 and
   ``datasets`` 2.17. Install it in its own environment if other packages need newer versions.
 * ``mamba-ssm`` compiles against the installed PyTorch, so install it after the other extras:
-  ``pip install --no-build-isolation "pythia[mamba]==0.1.0a1"``.
+  ``pip install --no-build-isolation "pythia[mamba]"``.
 * BATS and TBATS fit their candidate models in worker processes; in a script, put the code under
   ``if __name__ == "__main__":``.
 

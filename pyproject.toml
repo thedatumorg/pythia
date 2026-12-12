@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pythia"
-version = "0.1.0a1"
+version = "0.1.0"
 description = "Time-series forecasting: statistical, machine-learning, deep-learning and foundation models behind one API"
 readme = "README.md"
 requires-python = ">=3.10,<3.13"  # NumPy 1.x and torch < 2.5 have no wheels for 3.13

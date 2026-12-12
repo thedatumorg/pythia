@@ -1,4 +1,4 @@
-# PyPI release: pushing a tag such as v0.1.0a1 builds the package, checks it and uploads it.
+# PyPI release: pushing a tag such as v0.1.0 builds the package, checks it and uploads it.
 # One-time setup on PyPI (project owner): pythia > Publishing > add a GitHub publisher with
 # owner "thedatumorg", repository "pythia", workflow "release.yml", environment "pypi".
 name: release

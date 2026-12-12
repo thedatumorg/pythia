@@ -45,11 +45,9 @@ quantile forecasts, and a command-line benchmark compares models on your own dat
 ## Installation
 
 ```bash
-pip install pythia==0.1.0a1            # core: statistical and scikit-learn models
-pip install "pythia[all]==0.1.0a1"     # every model family (Mamba and TiRex are separate, see below)
+pip install pythia            # core: statistical and scikit-learn models
+pip install "pythia[all]"     # every model family (Mamba and TiRex are separate, see below)
 ```
-
-0.1.0a1 is a test release; pip installs it only when the version is given.
 
 | Extra | Adds |
 |---|---|
