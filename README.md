@@ -124,6 +124,21 @@ Hugging Face on first use and are governed by their own licenses. In particular,
 are for non-commercial use only (CC BY-NC 4.0). TiRex is not part of pythia: the optional `tirex-ts`
 package and its weights are under the NXAI Community License. Built with technology from NXAI.
 
+## Meet the Team
+
+Pythia is developed and maintained by the DATUM Lab at The Ohio State University and Aristotle University of Thessaloniki:
+
+- Fan Yang
+- Teo Mastro
+- Kiki Potamopoulou
+- Yusen Peng
+- Dr. John Paparrizos ([paparrizos.1@osu.edu](mailto:paparrizos.1@osu.edu))
+
+Contributions are welcome! Bug reports, documentation fixes and new models can all be sent as a
+pull request; see [CONTRIBUTING](https://github.com/thedatumorg/pythia/blob/main/CONTRIBUTING.md) for
+how to set up a development environment. For questions, feel free to open an
+[issue](https://github.com/thedatumorg/pythia/issues) or email us!
+
 ## Citation
 
 If pythia helps your research, please cite:
